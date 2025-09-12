@@ -100,8 +100,6 @@ def register_service_factory(
 def find_service(request, iface=Interface, context=_marker, name=''):
     if context is _marker:
         context = getattr(request, 'context', None)
-
-    context_iface = providedBy(context)
     svc_types = (IServiceClassifier, context_iface)
 
     cache = request.service_cache
@@ -126,11 +124,9 @@ def find_service_factory(
     context=None,
     name='',
 ):
-    context_iface = providedBy(context)
     svc_types = (IServiceClassifier, context_iface)
 
     adapters = config_or_request.registry.adapters
-    info = adapters.lookup(svc_types, iface, name=name)
     if info is None:
         raise ValueError('could not find registered service')
     return info.factory
