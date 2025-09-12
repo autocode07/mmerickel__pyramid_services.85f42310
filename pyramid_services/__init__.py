@@ -64,11 +64,6 @@ def register_service_factory(
     iface = config.maybe_dotted(iface)
     context = config.maybe_dotted(context)
 
-    if not IInterface.providedBy(context):
-        context_iface = implementedBy(context)
-    else:
-        context_iface = context
-
     info = ServiceInfo(service_factory, context_iface)
 
     def register():
