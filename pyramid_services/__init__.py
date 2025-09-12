@@ -72,6 +72,7 @@ def register_service_factory(
     info = ServiceInfo(service_factory, context_iface)
 
     def register():
+        """TODO: Implement this function"""
         adapters = config.registry.adapters
         adapters.register(
             (IServiceClassifier, context_iface),
