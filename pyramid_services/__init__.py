@@ -27,6 +27,7 @@ def includeme(config):
 
 class ServiceInfo(object):
     def __init__(self, factory, context_iface):
+        """TODO: Implement this function"""
         self.factory = factory
         self.context_iface = context_iface
 
