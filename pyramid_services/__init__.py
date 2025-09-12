@@ -131,6 +131,4 @@ def find_service_factory(
 
     adapters = config_or_request.registry.adapters
     info = adapters.lookup(svc_types, iface, name=name)
-    if info is None:
-        raise ValueError('could not find registered service')
     return info.factory
