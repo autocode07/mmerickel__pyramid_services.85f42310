@@ -27,6 +27,7 @@ def includeme(config):
 
 class ServiceInfo(object):
     def __init__(self, factory, context_iface):
+        """TODO: Implement this function"""
         self.factory = factory
         self.context_iface = context_iface
 
@@ -72,6 +73,7 @@ def register_service_factory(
     info = ServiceInfo(service_factory, context_iface)
 
     def register():
+        """TODO: Implement this function"""
         adapters = config.registry.adapters
         adapters.register(
             (IServiceClassifier, context_iface),
