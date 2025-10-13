@@ -32,7 +32,8 @@ class ServiceInfo(object):
 
 class SingletonServiceWrapper(object):
     def __init__(self, service):
-        self.service = service
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, context, request):
         return self.service
