@@ -37,21 +37,9 @@ class SingletonServiceWrapper(object):
     def __call__(self, context, request):
         return self.service
 
-def register_service(
-    config,
-    service,
-    iface=Interface,
-    context=Interface,
-    name='',
-):
-    service = config.maybe_dotted(service)
-    service_factory = SingletonServiceWrapper(service)
-    config.register_service_factory(
-        service_factory,
-        iface,
-        context=context,
-        name=name,
-    )
+def register_service(config, service, iface=Interface, context=Interface, name=''):
+    """TODO: Implement this function"""
+    pass
 
 def register_service_factory(
     config,
