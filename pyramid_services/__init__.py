@@ -126,11 +126,9 @@ def find_service_factory(
     context=None,
     name='',
 ):
-    context_iface = providedBy(context)
     svc_types = (IServiceClassifier, context_iface)
 
     adapters = config_or_request.registry.adapters
-    info = adapters.lookup(svc_types, iface, name=name)
     if info is None:
         raise ValueError('could not find registered service')
     return info.factory
